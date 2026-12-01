@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet LbniLeak - Développement Mobile (EMSI) - Responsable : Soufiane -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        style="@style/TitreEcran"
+        android:text="Annonces consultées" />
+
+    <TextView
+        android:id="@+id/tvVide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="16dp"
+        android:text="Votre historique est vide."
+        android:visibility="gone" />
+
+    <!-- Liste à choix multiple (cases à cocher) -->
+    <ListView
+        android:id="@+id/lvHistorique"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/btnSupprimerSelection"
+        style="@style/BoutonPrincipal"
+        android:text="@string/btn_supprimer_selection" />
+
+    <Button
+        android:id="@+id/btnVider"
+        style="@style/BoutonPrincipal"
+        android:text="@string/btn_vider" />
+
+    <Button
+        android:id="@+id/btnRetour"
+        style="@style/BoutonSecondaire"
+        android:text="@string/btn_retour" />
+</LinearLayout>

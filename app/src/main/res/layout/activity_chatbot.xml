@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet LbniLeak - Développement Mobile (EMSI) - Responsable : Rayane -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        style="@style/TitreEcran"
+        android:layout_marginBottom="8dp"
+        android:text="Assistant LbniLeak" />
+
+    <TextView
+        style="@style/Etiquette"
+        android:text="Catégorie" />
+
+    <Spinner
+        android:id="@+id/spCategorie"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        style="@style/Etiquette"
+        android:text="Ville" />
+
+    <Spinner
+        android:id="@+id/spVille"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        style="@style/Etiquette"
+        android:text="Qualité" />
+
+    <Spinner
+        android:id="@+id/spQualite"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/btnDemander"
+        style="@style/BoutonPrincipal"
+        android:text="@string/btn_demander" />
+
+    <ListView
+        android:id="@+id/lvEchanges"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/btnRetour"
+        style="@style/BoutonSecondaire"
+        android:text="@string/btn_retour" />
+</LinearLayout>

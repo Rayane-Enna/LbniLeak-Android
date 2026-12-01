@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu d'options de l'écran d'accueil -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/menu_connexion" android:title="Connexion" />
+    <item android:id="@+id/menu_profil" android:title="@string/menu_profil" />
+    <item android:id="@+id/menu_messages" android:title="@string/menu_messages" />
+    <item android:id="@+id/menu_galerie" android:title="@string/menu_galerie" />
+    <item android:id="@+id/menu_assistant" android:title="@string/menu_assistant" />
+    <item android:id="@+id/menu_deconnexion" android:title="@string/menu_deconnexion" />
+</menu>

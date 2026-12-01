@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet LbniLeak - Développement Mobile (EMSI) - Responsable : Rayane -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            style="@style/TitreEcran"
+            android:text="Créer un compte" />
+
+        <TextView
+            style="@style/Etiquette"
+            android:text="Type de compte" />
+
+        <RadioGroup
+            android:id="@+id/rgType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbClient"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Client" />
+
+            <RadioButton
+                android:id="@+id/rbEntreprise"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:text="Entreprise" />
+        </RadioGroup>
+
+        <EditText
+            android:id="@+id/etEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_email"
+            android:inputType="textEmailAddress" />
+
+        <EditText
+            android:id="@+id/etMotDePasse"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_mdp"
+            android:inputType="textPassword" />
+
+        <EditText
+            android:id="@+id/etTelephone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Téléphone"
+            android:inputType="phone" />
+
+        <!-- Champs du client -->
+        <LinearLayout
+            android:id="@+id/layoutClient"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/etNomClient"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Nom complet"
+                android:inputType="textPersonName" />
+
+            <EditText
+                android:id="@+id/etVilleClient"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Ville"
+                android:inputType="text" />
+        </LinearLayout>
+
+        <!-- Champs de l'entreprise (cachés par défaut) -->
+        <LinearLayout
+            android:id="@+id/layoutEntreprise"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/etNomEntreprise"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Nom de l'entreprise"
+                android:inputType="text" />
+
+            <EditText
+                android:id="@+id/etSecteur"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Secteur d'activité"
+                android:inputType="text" />
+
+            <EditText
+                android:id="@+id/etRc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Registre de commerce (RC)"
+                android:inputType="text" />
+
+            <EditText
+                android:id="@+id/etAnnee"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Année de création"
+                android:inputType="number" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnInscrire"
+            style="@style/BoutonPrincipal"
+            android:layout_marginTop="16dp"
+            android:text="@string/btn_inscrire" />
+
+        <Button
+            android:id="@+id/btnRetour"
+            style="@style/BoutonSecondaire"
+            android:text="@string/btn_retour" />
+    </LinearLayout>
+</ScrollView>

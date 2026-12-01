@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet LbniLeak - Développement Mobile (EMSI) - Responsable : Rayane -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingTop="16dp">
+
+    <TextView
+        style="@style/TitreEcran"
+        android:layout_marginBottom="4dp"
+        android:text="Galerie des réalisations" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:gravity="center"
+        android:text="Nos projets en images"
+        android:textColor="@color/gris_texte" />
+
+    <ListView
+        android:id="@+id/lvGalerie"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="0dp" />
+
+    <Button
+        android:id="@+id/btnRetour"
+        style="@style/BoutonSecondaire"
+        android:layout_margin="16dp"
+        android:text="@string/btn_retour" />
+</LinearLayout>

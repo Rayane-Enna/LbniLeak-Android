@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet LbniLeak - Développement Mobile (EMSI) - Responsable : Soufiane -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        style="@style/TitreEcran"
+        android:text="Mes conversations" />
+
+    <TextView
+        android:id="@+id/tvAucune"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="16dp"
+        android:text="Aucune conversation pour le moment. Ouvrez une annonce et cliquez sur « Contacter l'entreprise »."
+        android:visibility="gone" />
+
+    <ListView
+        android:id="@+id/lvConversations"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/btnRetour"
+        style="@style/BoutonSecondaire"
+        android:text="@string/btn_retour" />
+</LinearLayout>

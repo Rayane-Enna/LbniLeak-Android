@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet LbniLeak - Développement Mobile (EMSI) - Responsable : Rayane -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="24dp"
+            android:contentDescription="Logo LbniLeak"
+            android:src="@drawable/logo" />
+
+        <TextView
+            style="@style/TitreEcran"
+            android:layout_marginTop="16dp"
+            android:text="Connexion à LbniLeak" />
+
+        <TextView
+            style="@style/Etiquette"
+            android:text="Email" />
+
+        <EditText
+            android:id="@+id/etEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_email"
+            android:inputType="textEmailAddress" />
+
+        <TextView
+            style="@style/Etiquette"
+            android:text="Mot de passe" />
+
+        <EditText
+            android:id="@+id/etMotDePasse"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_mdp"
+            android:inputType="textPassword" />
+
+        <Button
+            android:id="@+id/btnConnexion"
+            style="@style/BoutonPrincipal"
+            android:layout_marginTop="24dp"
+            android:text="@string/btn_connexion" />
+
+        <Button
+            android:id="@+id/btnCreerCompte"
+            style="@style/BoutonSecondaire"
+            android:text="@string/btn_creer_compte" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="Comptes de test : client@lbni.ma / tgcc@lbni.ma / sgtm@lbni.ma (mot de passe 1234)"
+            android:textColor="@color/gris_texte"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

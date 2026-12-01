@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LbniLeak</string>
+
+    <string name="menu_profil">Mon profil</string>
+    <string name="menu_messages">Messages</string>
+    <string name="menu_galerie">Galerie</string>
+    <string name="menu_assistant">Assistant</string>
+    <string name="menu_deconnexion">Déconnexion</string>
+    <string name="menu_ajouter">Ajouter</string>
+    <string name="menu_modifier">Modifier</string>
+    <string name="menu_supprimer">Supprimer</string>
+
+    <string name="btn_retour">Retour</string>
+    <string name="btn_connexion">Se connecter</string>
+    <string name="btn_creer_compte">Créer un compte</string>
+    <string name="btn_inscrire">S\'inscrire</string>
+    <string name="btn_contacter">Contacter l\'entreprise</string>
+    <string name="btn_envoyer">Envoyer</string>
+    <string name="btn_enregistrer">Enregistrer</string>
+    <string name="btn_demander">Demander une recommandation</string>
+    <string name="btn_historique">Mon historique</string>
+    <string name="btn_mes_services">Mes services</string>
+    <string name="btn_supprimer_selection">Supprimer la sélection</string>
+    <string name="btn_vider">Tout vider</string>
+
+    <string name="hint_email">Email</string>
+    <string name="hint_mdp">Mot de passe</string>
+    <string name="hint_recherche">Rechercher un service, une ville…</string>
+    <string name="hint_message">Écrire un message…</string>
+
+    <string name="categorie_1">Gros œuvre</string>
+    <string name="categorie_2">Plomberie</string>
+    <string name="categorie_3">Électricité</string>
+    <string name="categorie_4">Peinture</string>
+    <string name="categorie_5">Carrelage</string>
+    <string name="categorie_6">Menuiserie</string>
+    <string name="categorie_7">Isolation / Étanchéité</string>
+    <string name="categorie_8">Rénovation</string>
+    <string name="qualite_economique">Économique</string>
+    <string name="qualite_standard">Standard</string>
+    <string name="qualite_premium">Premium</string>
+</resources>

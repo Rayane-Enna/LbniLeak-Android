@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Couleurs de la charte LbniLeak (reprises de App.css du site React) -->
+<resources>
+    <color name="orange">#F97316</color>
+    <color name="orange_fonce">#FB923C</color>
+    <color name="ambre">#FBBF24</color>
+    <color name="marine">#081225</color>
+    <color name="marine_carte">#0F172A</color>
+    <color name="gris_clair">#0F172A</color>
+    <color name="gris_texte">#94A3B8</color>
+    <color name="blanc">#FFFFFF</color>
+</resources>

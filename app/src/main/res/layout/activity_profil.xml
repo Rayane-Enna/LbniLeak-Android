@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet LbniLeak - Développement Mobile (EMSI) - Responsable : Soufiane -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            style="@style/TitreEcran"
+            android:text="Mon profil" />
+
+        <TextView
+            android:id="@+id/tvInfosProfil"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_carte"
+            android:lineSpacingExtra="6dp"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/btnHistorique"
+            style="@style/BoutonPrincipal"
+            android:layout_marginTop="16dp"
+            android:text="@string/btn_historique" />
+
+        <Button
+            android:id="@+id/btnMesServices"
+            style="@style/BoutonPrincipal"
+            android:layout_marginTop="16dp"
+            android:text="@string/btn_mes_services" />
+
+        <Button
+            android:id="@+id/btnRetour"
+            style="@style/BoutonSecondaire"
+            android:text="@string/btn_retour" />
+    </LinearLayout>
+</ScrollView>

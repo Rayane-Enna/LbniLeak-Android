@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thème AppCompat avec ActionBar (nécessaire pour le menu d'options) -->
+<resources>
+    <style name="Theme.LbniLeak" parent="Theme.AppCompat">
+        <item name="colorPrimary">@color/marine_carte</item>
+        <item name="colorPrimaryDark">@color/marine</item>
+        <item name="colorAccent">@color/orange</item>
+        <item name="android:windowBackground">@color/marine</item>
+    </style>
+
+    <!-- Style commun des boutons principaux -->
+    <style name="BoutonPrincipal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_bouton</item>
+        <item name="android:textColor">@color/blanc</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+
+    <style name="BoutonSecondaire" parent="BoutonPrincipal">
+        <item name="android:background">@drawable/bg_bouton_sec</item>
+        <item name="android:textColor">@color/marine</item>
+    </style>
+
+    <style name="TitreEcran">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ambre</item>
+        <item name="android:layout_marginBottom">16dp</item>
+    </style>
+
+    <style name="Etiquette">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+</resources>

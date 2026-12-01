@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet LbniLeak - Développement Mobile (EMSI) - Responsable : Soufiane -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tvTitreForm"
+            style="@style/TitreEcran"
+            android:text="Nouveau service" />
+
+        <EditText
+            android:id="@+id/etTitre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Titre du service"
+            android:inputType="text" />
+
+        <TextView
+            style="@style/Etiquette"
+            android:text="Catégorie" />
+
+        <Spinner
+            android:id="@+id/spCategorie"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            style="@style/Etiquette"
+            android:text="Qualité" />
+
+        <RadioGroup
+            android:id="@+id/rgQualite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbEconomique"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/qualite_economique" />
+
+            <RadioButton
+                android:id="@+id/rbStandard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/qualite_standard" />
+
+            <RadioButton
+                android:id="@+id/rbPremium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/qualite_premium" />
+        </RadioGroup>
+
+        <EditText
+            android:id="@+id/etVille"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ville"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/etAdresse"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Adresse"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/etPrixMin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Prix minimum (MAD)"
+            android:inputType="number" />
+
+        <EditText
+            android:id="@+id/etPrixMax"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Prix maximum (MAD)"
+            android:inputType="number" />
+
+        <EditText
+            android:id="@+id/etDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Description"
+            android:inputType="textMultiLine"
+            android:minLines="3" />
+
+        <Button
+            android:id="@+id/btnEnregistrer"
+            style="@style/BoutonPrincipal"
+            android:layout_marginTop="16dp"
+            android:text="@string/btn_enregistrer" />
+
+        <Button
+            android:id="@+id/btnRetour"
+            style="@style/BoutonSecondaire"
+            android:text="@string/btn_retour" />
+    </LinearLayout>
+</ScrollView>
