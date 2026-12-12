@@ -28,11 +28,13 @@ public class AccueilActivity extends AppCompatActivity {
     private EditText etRecherche;
     private LinearLayout llServices;
     private ScrollView scrollAccueil;
+    private DatabaseHelper db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_accueil);
+        db = new DatabaseHelper(this);
 
         scrollAccueil = findViewById(R.id.scrollAccueil);
         llServices = findViewById(R.id.llServices);
@@ -71,7 +73,7 @@ public class AccueilActivity extends AppCompatActivity {
         intent.putExtra("PRIX", s.getPrix());
         intent.putExtra("DESCRIPTION", s.description);
         intent.putExtra("TELEPHONE", s.telephone);
-        intent.putExtra("EMAIL", s.email);
+        intent.putExtra("EMAIL", s.emailEntreprise);
         startActivity(intent);
     }
 
@@ -80,7 +82,7 @@ public class AccueilActivity extends AppCompatActivity {
         super.onResume();
         // La liste, le message de bienvenue et le menu dépendent de la connexion
         filtrer(etRecherche.getText().toString().trim());
-        Utilisateur u = DonneesFictives.utilisateurCourant;
+        Utilisateur u = Session.utilisateurCourant;
         if (u == null) {
             tvBienvenue.setText("Visiteur — connectez-vous via le menu");
         } else {
@@ -91,14 +93,9 @@ public class AccueilActivity extends AppCompatActivity {
 
     // Reconstruit la liste selon le texte recherché puis actualise l'affichage
     private void filtrer(String texte) {
-        String t = texte.toLowerCase();
+        // Lecture des services dans SQLite (filtrés par le texte recherché)
         affiches.clear();
-        for (Service s : DonneesFictives.services) {
-            if (t.isEmpty() || s.titre.toLowerCase().contains(t) || s.ville.toLowerCase().contains(t)
-                    || s.categorie.toLowerCase().contains(t) || s.entreprise.toLowerCase().contains(t)) {
-                affiches.add(s);
-            }
-        }
+        affiches.addAll(db.listerServices(texte));
         // Reconstruit les cartes : chaque carte est fournie par l'adaptateur (getView)
         llServices.removeAllViews();
         for (int i = 0; i < affiches.size(); i++) {
@@ -119,7 +116,7 @@ public class AccueilActivity extends AppCompatActivity {
     // Les entrées du menu changent selon que l'utilisateur est connecté ou non
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
-        boolean connecte = DonneesFictives.utilisateurCourant != null;
+        boolean connecte = Session.utilisateurCourant != null;
         menu.findItem(R.id.menu_connexion).setVisible(!connecte);
         menu.findItem(R.id.menu_profil).setVisible(connecte);
         menu.findItem(R.id.menu_messages).setVisible(connecte);
@@ -135,13 +132,13 @@ public class AccueilActivity extends AppCompatActivity {
             return true;
         } else if (id == R.id.menu_profil) {
             Intent intent = new Intent(this, ProfilActivity.class);
-            intent.putExtra("EMAIL", DonneesFictives.utilisateurCourant.email);
-            intent.putExtra("TYPE", DonneesFictives.utilisateurCourant.type);
+            intent.putExtra("EMAIL", Session.utilisateurCourant.email);
+            intent.putExtra("TYPE", Session.utilisateurCourant.type);
             startActivity(intent);
             return true;
         } else if (id == R.id.menu_messages) {
             Intent intent = new Intent(this, MessagesActivity.class);
-            intent.putExtra("TYPE", DonneesFictives.utilisateurCourant.type);
+            intent.putExtra("TYPE", Session.utilisateurCourant.type);
             startActivity(intent);
             return true;
         } else if (id == R.id.menu_galerie) {
@@ -162,11 +159,17 @@ public class AccueilActivity extends AppCompatActivity {
                 .setTitle("Déconnexion")
                 .setMessage("Voulez-vous vraiment vous déconnecter ?")
                 .setPositiveButton("Oui", (DialogInterface dialog, int which) -> {
-                    DonneesFictives.utilisateurCourant = null;
+                    Session.utilisateurCourant = null;
                     tvBienvenue.setText("Visiteur — connectez-vous via le menu");
                     invalidateOptionsMenu();
                 })
                 .setNegativeButton("Non", null)
                 .show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (db != null) db.close();
+        super.onDestroy();
     }
 }

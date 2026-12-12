@@ -1,9 +1,9 @@
 // Projet LbniLeak - Développement Mobile (EMSI) - Responsable : Rayane
 package com.example.lbnileak;
 
-// Annonce de service BTP publiée par une entreprise
+// Annonce de service BTP publiée par une entreprise (une ligne de la table "service")
 public class Service {
-    public int id;
+    public long id;
     public String titre;
     public String entreprise;
     public String emailEntreprise;
@@ -15,13 +15,12 @@ public class Service {
     public int prixMax;
     public String description;
     public String telephone;
-    public String email;
-    public int image;
+    public String image;   // nom de l'image, ex. "chantier1"
 
-    public Service(int id, String titre, String entreprise, String emailEntreprise,
+    public Service(long id, String titre, String entreprise, String emailEntreprise,
                    String categorie, String qualite, String ville, String adresse,
                    int prixMin, int prixMax, String description,
-                   String telephone, String email, int image) {
+                   String telephone, String image) {
         this.id = id;
         this.titre = titre;
         this.entreprise = entreprise;
@@ -34,7 +33,6 @@ public class Service {
         this.prixMax = prixMax;
         this.description = description;
         this.telephone = telephone;
-        this.email = email;
         this.image = image;
     }
 

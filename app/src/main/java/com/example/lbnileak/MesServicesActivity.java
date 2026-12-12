@@ -9,25 +9,29 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ListView;
 import android.widget.PopupMenu;
+import android.widget.SimpleCursorAdapter;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.ArrayList;
-
-// F9 - Services de l'entreprise : liste, PopupMenu (Modifier / Supprimer), menu d'options (Ajouter)
+// F9 - Services de l'entreprise lus dans SQLite (SimpleCursorAdapter),
+// PopupMenu (Modifier / Supprimer) et menu d'options (Ajouter)
 public class MesServicesActivity extends AppCompatActivity {
 
-    private final ArrayList<Service> mesServices = new ArrayList<>();
-    private ServiceAdapter adapter;
+    private DatabaseHelper db;
+    private SimpleCursorAdapter adapter;
     private TextView tvAucun;
+    private String emailEntreprise;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mes_services);
 
+        db = new DatabaseHelper(this);
+        emailEntreprise = Session.utilisateurCourant.email;
         String entreprise = getIntent().getStringExtra("ENTREPRISE");
         TextView tvTitre = findViewById(R.id.tvTitreServices);
         tvAucun = findViewById(R.id.tvAucun);
@@ -35,12 +39,16 @@ public class MesServicesActivity extends AppCompatActivity {
         Button btnRetour = findViewById(R.id.btnRetour);
 
         tvTitre.setText("Services de " + entreprise);
-        adapter = new ServiceAdapter(this, mesServices);
+
+        // Colonnes "titre" et "details" du Cursor -> lignes 1 et 2 de simple_list_item_2
+        adapter = new SimpleCursorAdapter(this, android.R.layout.simple_list_item_2,
+                db.servicesEntreprise(emailEntreprise),
+                new String[]{"titre", "details"},
+                new int[]{android.R.id.text1, android.R.id.text2}, 0);
         lvMesServices.setAdapter(adapter);
 
-        // Un clic sur un service ouvre un PopupMenu ancré sur l'élément
+        // Un clic ouvre un PopupMenu ; id = _id du service dans la base
         lvMesServices.setOnItemClickListener((parent, view, position, id) -> {
-            Service s = mesServices.get(position);
             PopupMenu popup = new PopupMenu(MesServicesActivity.this, view);
             popup.getMenuInflater().inflate(R.menu.menu_popup_service, popup.getMenu());
             popup.setOnMenuItemClickListener(item -> {
@@ -48,11 +56,11 @@ public class MesServicesActivity extends AppCompatActivity {
                 if (idMenu == R.id.popup_modifier) {
                     Intent intent = new Intent(MesServicesActivity.this, FormulaireServiceActivity.class);
                     intent.putExtra("MODE", "modification");
-                    intent.putExtra("ID", s.id);
+                    intent.putExtra("ID", id);
                     startActivity(intent);
                     return true;
                 } else if (idMenu == R.id.popup_supprimer) {
-                    confirmerSuppression(s);
+                    confirmerSuppression(id);
                     return true;
                 }
                 return false;
@@ -66,29 +74,24 @@ public class MesServicesActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        rafraichir();
+        // Retour du formulaire : la liste est relue dans la base
+        actualiserListe();
     }
 
-    // Actualise la liste après chaque ajout, modification ou suppression
-    private void rafraichir() {
-        mesServices.clear();
-        String monEmail = DonneesFictives.utilisateurCourant.email;
-        for (Service s : DonneesFictives.services) {
-            if (s.emailEntreprise.equals(monEmail)) {
-                mesServices.add(s);
-            }
-        }
-        adapter.notifyDataSetChanged();
-        tvAucun.setVisibility(mesServices.isEmpty() ? View.VISIBLE : View.GONE);
+    private void actualiserListe() {
+        adapter.changeCursor(db.servicesEntreprise(emailEntreprise));
+        tvAucun.setVisibility(adapter.getCount() == 0 ? View.VISIBLE : View.GONE);
     }
 
-    private void confirmerSuppression(Service s) {
+    private void confirmerSuppression(long id) {
         new AlertDialog.Builder(this)
                 .setTitle("Supprimer le service")
-                .setMessage("Supprimer « " + s.titre + " » ?")
+                .setMessage("Voulez-vous vraiment supprimer ce service ?")
                 .setPositiveButton("Oui", (dialog, which) -> {
-                    DonneesFictives.services.remove(s);
-                    rafraichir();
+                    boolean ok = db.supprimerService(id) > 0;
+                    Toast.makeText(this, ok ? "Service supprimé" : "Échec de la suppression",
+                            Toast.LENGTH_SHORT).show();
+                    actualiserListe();
                 })
                 .setNegativeButton("Non", null)
                 .show();
@@ -109,5 +112,12 @@ public class MesServicesActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (adapter != null) adapter.changeCursor(null);
+        if (db != null) db.close();
+        super.onDestroy();
     }
 }

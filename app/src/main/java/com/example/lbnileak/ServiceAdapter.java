@@ -34,7 +34,7 @@ public class ServiceAdapter extends ArrayAdapter<Service> {
         TextView tvVille = vue.findViewById(R.id.tvCarteVille);
         TextView tvPrix = vue.findViewById(R.id.tvCartePrix);
 
-        ivCarte.setImageResource(s.image);
+        ivCarte.setImageResource(Session.imageDe(s.image));
         tvCategorie.setText(s.categorie.toUpperCase());
         tvQualite.setText(s.qualite);
         // Couleur de la qualité comme sur le site

@@ -14,6 +14,8 @@ import androidx.appcompat.app.AppCompatActivity;
 // F3 - Détail d'une annonce + accès à la discussion + ajout à l'historique
 public class DetailServiceActivity extends AppCompatActivity {
 
+    private DatabaseHelper db;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -21,7 +23,7 @@ public class DetailServiceActivity extends AppCompatActivity {
 
         // Données envoyées par AccueilActivity
         Intent recu = getIntent();
-        int id = recu.getIntExtra("ID", -1);
+        long id = recu.getLongExtra("ID", -1);
         String titre = recu.getStringExtra("TITRE");
         String entreprise = recu.getStringExtra("ENTREPRISE");
         String categorie = recu.getStringExtra("CATEGORIE");
@@ -33,7 +35,8 @@ public class DetailServiceActivity extends AppCompatActivity {
         String telephone = recu.getStringExtra("TELEPHONE");
         String email = recu.getStringExtra("EMAIL");
 
-        Service service = DonneesFictives.trouverService(id);
+        db = new DatabaseHelper(this);
+        Service service = db.trouverService(id);
 
         ImageView ivService = findViewById(R.id.ivService);
         TextView tvTitre = findViewById(R.id.tvTitre);
@@ -46,7 +49,7 @@ public class DetailServiceActivity extends AppCompatActivity {
         Button btnRetour = findViewById(R.id.btnRetour);
 
         if (service != null) {
-            ivService.setImageResource(service.image);
+            ivService.setImageResource(Session.imageDe(service.image));
         }
         tvTitre.setText(titre);
         tvCategorieQualite.setText(categorie + " • " + qualite);
@@ -55,10 +58,10 @@ public class DetailServiceActivity extends AppCompatActivity {
         tvInfos.setText("📍 " + ville + " — " + adresse + "\n📞 " + telephone + "\n✉️ " + email);
         tvPrix.setText(prix);
 
-        Utilisateur courant = DonneesFictives.utilisateurCourant;
-        if (courant != null && courant.type.equals(DonneesFictives.CLIENT) && service != null) {
+        Utilisateur courant = Session.utilisateurCourant;
+        if (courant != null && courant.type.equals(Session.CLIENT) && service != null) {
             // L'annonce consultée est ajoutée à l'historique du client
-            DonneesFictives.ajouterHistorique(courant.email, service);
+            db.ajouterHistorique(courant.email, service.id);
         } else if (courant != null) {
             // Une entreprise ne contacte pas une autre entreprise
             btnContacter.setVisibility(View.GONE);
@@ -71,14 +74,23 @@ public class DetailServiceActivity extends AppCompatActivity {
                 startActivity(new Intent(DetailServiceActivity.this, LoginActivity.class));
                 return;
             }
-            Conversation c = DonneesFictives.trouverOuCreerConversation(courant, service);
+            if (service == null) {
+                return;
+            }
+            long idConversation = db.trouverOuCreerConversation(courant, service);
             Intent intent = new Intent(DetailServiceActivity.this, DiscussionActivity.class);
             intent.putExtra("INTERLOCUTEUR", entreprise);
             intent.putExtra("TITRE", titre);
-            intent.putExtra("INDEX", DonneesFictives.conversations.indexOf(c));
+            intent.putExtra("ID_CONVERSATION", idConversation);
             startActivity(intent);
         });
 
         btnRetour.setOnClickListener(v -> finish());
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (db != null) db.close();
+        super.onDestroy();
     }
 }

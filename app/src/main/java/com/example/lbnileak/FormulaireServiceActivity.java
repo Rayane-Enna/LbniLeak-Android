@@ -16,15 +16,18 @@ import androidx.appcompat.app.AppCompatActivity;
 // F9 - Formulaire d'ajout / modification d'un service (Spinner + RadioButton)
 public class FormulaireServiceActivity extends AppCompatActivity {
 
+    private DatabaseHelper db;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_formulaire_service);
 
         String mode = getIntent().getStringExtra("MODE");
-        int idService = getIntent().getIntExtra("ID", -1);
+        long idService = getIntent().getLongExtra("ID", -1);
+        db = new DatabaseHelper(this);
         boolean modification = "modification".equals(mode);
-        Service existant = modification ? DonneesFictives.trouverService(idService) : null;
+        Service existant = modification ? db.trouverService(idService) : null;
 
         TextView tvTitreForm = findViewById(R.id.tvTitreForm);
         EditText etTitre = findViewById(R.id.etTitre);
@@ -39,7 +42,7 @@ public class FormulaireServiceActivity extends AppCompatActivity {
         Button btnRetour = findViewById(R.id.btnRetour);
 
         ArrayAdapter<String> adapterCat = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_item, DonneesFictives.CATEGORIES);
+                android.R.layout.simple_spinner_item, Session.CATEGORIES);
         adapterCat.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spCategorie.setAdapter(adapterCat);
 
@@ -47,8 +50,8 @@ public class FormulaireServiceActivity extends AppCompatActivity {
         if (existant != null) {
             tvTitreForm.setText("Modifier le service");
             etTitre.setText(existant.titre);
-            for (int i = 0; i < DonneesFictives.CATEGORIES.length; i++) {
-                if (DonneesFictives.CATEGORIES[i].equals(existant.categorie)) {
+            for (int i = 0; i < Session.CATEGORIES.length; i++) {
+                if (Session.CATEGORIES[i].equals(existant.categorie)) {
                     spCategorie.setSelection(i);
                 }
             }
@@ -110,7 +113,9 @@ public class FormulaireServiceActivity extends AppCompatActivity {
                     .setTitle("Confirmation")
                     .setMessage("Enregistrer ce service ?")
                     .setPositiveButton("Oui", (dialog, which) -> {
+                        boolean ok;
                         if (existant != null) {
+                            // UPDATE
                             existant.titre = titre;
                             existant.categorie = categorie;
                             existant.qualite = qualite;
@@ -119,17 +124,28 @@ public class FormulaireServiceActivity extends AppCompatActivity {
                             existant.prixMin = pmin;
                             existant.prixMax = pmax;
                             existant.description = description;
+                            ok = db.modifierService(existant) > 0;
                         } else {
-                            Utilisateur u = DonneesFictives.utilisateurCourant;
-                            DonneesFictives.services.add(new Service(DonneesFictives.nouvelId(), titre,
-                                    u.nom, u.email, categorie, qualite, ville, adresse, pmin, pmax,
-                                    description, u.telephone, u.email, R.drawable.bloc2));
+                            // INSERT (l'id est généré par SQLite)
+                            Utilisateur u = Session.utilisateurCourant;
+                            Service nouveau = new Service(0, titre, u.nom, u.email, categorie, qualite,
+                                    ville, adresse, pmin, pmax, description, u.telephone, "bloc2");
+                            ok = db.ajouterService(nouveau) != -1;
                         }
-                        Toast.makeText(this, "Service enregistré", Toast.LENGTH_SHORT).show();
-                        finish(); // retour à MesServicesActivity, qui actualise sa liste dans onResume
+                        Toast.makeText(this, ok ? "Service enregistré" : "Échec de l'enregistrement",
+                                Toast.LENGTH_SHORT).show();
+                        if (ok) {
+                            finish(); // MesServicesActivity relit la base dans onResume
+                        }
                     })
                     .setNegativeButton("Non", null)
                     .show();
         });
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (db != null) db.close();
+        super.onDestroy();
     }
 }

@@ -12,10 +12,13 @@ import androidx.appcompat.app.AppCompatActivity;
 // F1 - Connexion
 public class LoginActivity extends AppCompatActivity {
 
+    private DatabaseHelper db;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+        db = new DatabaseHelper(this);
 
         EditText etEmail = findViewById(R.id.etEmail);
         EditText etMotDePasse = findViewById(R.id.etMotDePasse);
@@ -37,12 +40,12 @@ public class LoginActivity extends AppCompatActivity {
                 Toast.makeText(this, "Veuillez remplir l'email et le mot de passe", Toast.LENGTH_SHORT).show();
                 return;
             }
-            Utilisateur u = DonneesFictives.trouverUtilisateur(email, mdp);
+            Utilisateur u = db.connecter(email, mdp);
             if (u == null) {
                 Toast.makeText(this, "Email ou mot de passe incorrect", Toast.LENGTH_SHORT).show();
                 return;
             }
-            DonneesFictives.utilisateurCourant = u;
+            Session.utilisateurCourant = u;
 
             Intent intent = new Intent(LoginActivity.this, AccueilActivity.class);
             intent.putExtra("EMAIL", u.email);
@@ -56,5 +59,11 @@ public class LoginActivity extends AppCompatActivity {
             Intent intent = new Intent(LoginActivity.this, InscriptionActivity.class);
             startActivity(intent);
         });
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (db != null) db.close();
+        super.onDestroy();
     }
 }

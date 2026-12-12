@@ -24,7 +24,7 @@ public class ProfilActivity extends AppCompatActivity {
 
         String email = getIntent().getStringExtra("EMAIL");
         String type = getIntent().getStringExtra("TYPE");
-        Utilisateur u = DonneesFictives.utilisateurCourant;
+        Utilisateur u = Session.utilisateurCourant;
 
         TextView tvInfos = findViewById(R.id.tvInfosProfil);
         Button btnHistorique = findViewById(R.id.btnHistorique);
@@ -32,7 +32,7 @@ public class ProfilActivity extends AppCompatActivity {
         Button btnRetour = findViewById(R.id.btnRetour);
 
         String texte;
-        if (DonneesFictives.CLIENT.equals(type)) {
+        if (Session.CLIENT.equals(type)) {
             texte = "Type : Client\nNom : " + u.nom + "\nEmail : " + email
                     + "\nTéléphone : " + u.telephone + "\nVille : " + u.ville;
             btnMesServices.setVisibility(View.GONE);

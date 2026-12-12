@@ -14,10 +14,13 @@ import androidx.appcompat.app.AppCompatActivity;
 // F1 - Inscription : les champs changent selon le type de compte (RadioButton)
 public class InscriptionActivity extends AppCompatActivity {
 
+    private DatabaseHelper db;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_inscription);
+        db = new DatabaseHelper(this);
 
         RadioGroup rgType = findViewById(R.id.rgType);
         View layoutClient = findViewById(R.id.layoutClient);
@@ -66,7 +69,7 @@ public class InscriptionActivity extends AppCompatActivity {
                 Toast.makeText(this, "Mot de passe : 4 caractères minimum", Toast.LENGTH_SHORT).show();
                 return;
             }
-            if (DonneesFictives.emailExiste(email)) {
+            if (db.emailExiste(email)) {
                 Toast.makeText(this, "Cet email est déjà utilisé", Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -79,7 +82,7 @@ public class InscriptionActivity extends AppCompatActivity {
                     Toast.makeText(this, "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                u = new Utilisateur(email, mdp, DonneesFictives.CLIENT, nom, tel, ville);
+                u = new Utilisateur(email, mdp, Session.CLIENT, nom, tel, ville);
             } else {
                 String nom = etNomEntreprise.getText().toString().trim();
                 String secteur = etSecteur.getText().toString().trim();
@@ -89,12 +92,16 @@ public class InscriptionActivity extends AppCompatActivity {
                     Toast.makeText(this, "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                u = new Utilisateur(email, mdp, DonneesFictives.ENTREPRISE, nom, tel, "");
+                u = new Utilisateur(email, mdp, Session.ENTREPRISE, nom, tel, "");
                 u.secteur = secteur;
                 u.rc = rc;
                 u.annee = annee;
             }
-            DonneesFictives.utilisateurs.add(u);
+            // Enregistrement du compte dans SQLite
+            if (db.ajouterUtilisateur(u) == -1) {
+                Toast.makeText(this, "Erreur lors de la création du compte", Toast.LENGTH_SHORT).show();
+                return;
+            }
             Toast.makeText(this, "Compte créé, vous pouvez vous connecter", Toast.LENGTH_SHORT).show();
 
             Intent intent = new Intent(InscriptionActivity.this, LoginActivity.class);
@@ -102,5 +109,11 @@ public class InscriptionActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (db != null) db.close();
+        super.onDestroy();
     }
 }

@@ -14,10 +14,13 @@ import java.util.ArrayList;
 // F6 - Assistant : recommandation de services selon catégorie, ville et qualité
 public class ChatbotActivity extends AppCompatActivity {
 
+    private DatabaseHelper db;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chatbot);
+        db = new DatabaseHelper(this);
 
         Spinner spCategorie = findViewById(R.id.spCategorie);
         Spinner spVille = findViewById(R.id.spVille);
@@ -27,9 +30,9 @@ public class ChatbotActivity extends AppCompatActivity {
         ListView lvEchanges = findViewById(R.id.lvEchanges);
 
         // Spinners : la première entrée "Toutes" signifie "pas de filtre"
-        remplirSpinner(spCategorie, DonneesFictives.CATEGORIES, "Toutes les catégories");
-        remplirSpinner(spVille, DonneesFictives.VILLES, "Toutes les villes");
-        remplirSpinner(spQualite, DonneesFictives.QUALITES, "Toutes les qualités");
+        remplirSpinner(spCategorie, Session.CATEGORIES, "Toutes les catégories");
+        remplirSpinner(spVille, Session.VILLES, "Toutes les villes");
+        remplirSpinner(spQualite, Session.QUALITES, "Toutes les qualités");
 
         ArrayList<String> echanges = new ArrayList<>();
         echanges.add("🤖 Bonjour ! Choisissez une catégorie, une ville et une qualité, puis demandez une recommandation.");
@@ -47,7 +50,7 @@ public class ChatbotActivity extends AppCompatActivity {
 
             StringBuilder reponse = new StringBuilder();
             int nb = 0;
-            for (Service s : DonneesFictives.services) {
+            for (Service s : db.listerServices("")) {
                 if ((categorie == null || s.categorie.equals(categorie))
                         && (ville == null || s.ville.equals(ville))
                         && (qualite == null || s.qualite.equals(qualite))) {
@@ -77,5 +80,11 @@ public class ChatbotActivity extends AppCompatActivity {
         ArrayAdapter<String> a = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, liste);
         a.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(a);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (db != null) db.close();
+        super.onDestroy();
     }
 }
