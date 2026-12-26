@@ -12,11 +12,12 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
 
 // F9 - Formulaire d'ajout / modification d'un service (Spinner + RadioButton)
 public class FormulaireServiceActivity extends AppCompatActivity {
 
-    private DatabaseHelper db;
+    private AppDataBase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,9 +26,10 @@ public class FormulaireServiceActivity extends AppCompatActivity {
 
         String mode = getIntent().getStringExtra("MODE");
         long idService = getIntent().getLongExtra("ID", -1);
-        db = new DatabaseHelper(this);
+        db = Room.databaseBuilder(this, AppDataBase.class, AppDataBase.NOM_FICHIER)
+                .allowMainThreadQueries().build();
         boolean modification = "modification".equals(mode);
-        Service existant = modification ? db.trouverService(idService) : null;
+        Service existant = modification ? db.serviceDAO().getService(idService) : null;
 
         TextView tvTitreForm = findViewById(R.id.tvTitreForm);
         EditText etTitre = findViewById(R.id.etTitre);
@@ -124,13 +126,13 @@ public class FormulaireServiceActivity extends AppCompatActivity {
                             existant.prixMin = pmin;
                             existant.prixMax = pmax;
                             existant.description = description;
-                            ok = db.modifierService(existant) > 0;
+                            ok = db.serviceDAO().modifierService(existant) > 0;
                         } else {
                             // INSERT (l'id est généré par SQLite)
                             Utilisateur u = Session.utilisateurCourant;
                             Service nouveau = new Service(0, titre, u.nom, u.email, categorie, qualite,
                                     ville, adresse, pmin, pmax, description, u.telephone, "bloc2");
-                            ok = db.ajouterService(nouveau) != -1;
+                            ok = db.serviceDAO().ajouterService(nouveau) != -1;
                         }
                         Toast.makeText(this, ok ? "Service enregistré" : "Échec de l'enregistrement",
                                 Toast.LENGTH_SHORT).show();

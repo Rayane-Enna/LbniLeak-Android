@@ -8,19 +8,21 @@ import android.widget.ListView;
 import android.widget.Spinner;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
 
 import java.util.ArrayList;
 
 // F6 - Assistant : recommandation de services selon catégorie, ville et qualité
 public class ChatbotActivity extends AppCompatActivity {
 
-    private DatabaseHelper db;
+    private AppDataBase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chatbot);
-        db = new DatabaseHelper(this);
+        db = Room.databaseBuilder(this, AppDataBase.class, AppDataBase.NOM_FICHIER)
+                .allowMainThreadQueries().build();
 
         Spinner spCategorie = findViewById(R.id.spCategorie);
         Spinner spVille = findViewById(R.id.spVille);
@@ -50,7 +52,7 @@ public class ChatbotActivity extends AppCompatActivity {
 
             StringBuilder reponse = new StringBuilder();
             int nb = 0;
-            for (Service s : db.listerServices("")) {
+            for (Service s : db.serviceDAO().getServices()) {
                 if ((categorie == null || s.categorie.equals(categorie))
                         && (ville == null || s.ville.equals(ville))
                         && (qualite == null || s.qualite.equals(qualite))) {

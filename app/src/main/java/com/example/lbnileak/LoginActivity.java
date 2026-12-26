@@ -8,17 +8,19 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
 
 // F1 - Connexion
 public class LoginActivity extends AppCompatActivity {
 
-    private DatabaseHelper db;
+    private AppDataBase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
-        db = new DatabaseHelper(this);
+        db = Room.databaseBuilder(this, AppDataBase.class, AppDataBase.NOM_FICHIER)
+                .allowMainThreadQueries().build();
 
         EditText etEmail = findViewById(R.id.etEmail);
         EditText etMotDePasse = findViewById(R.id.etMotDePasse);
@@ -40,7 +42,7 @@ public class LoginActivity extends AppCompatActivity {
                 Toast.makeText(this, "Veuillez remplir l'email et le mot de passe", Toast.LENGTH_SHORT).show();
                 return;
             }
-            Utilisateur u = db.connecter(email, mdp);
+            Utilisateur u = db.utilisateurDAO().connecter(email, mdp);
             if (u == null) {
                 Toast.makeText(this, "Email ou mot de passe incorrect", Toast.LENGTH_SHORT).show();
                 return;

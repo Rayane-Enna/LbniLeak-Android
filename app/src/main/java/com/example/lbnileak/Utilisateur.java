@@ -1,9 +1,17 @@
 // Projet LbniLeak - Développement Mobile (EMSI) - Responsable : Rayane
 package com.example.lbnileak;
 
-// Compte utilisateur : type "CLIENT" ou "ENTREPRISE"
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+// Entity Room : table "utilisateur" (comptes CLIENT ou ENTREPRISE)
+@Entity(tableName = "utilisateur")
 public class Utilisateur {
+    @PrimaryKey(autoGenerate = true)
+    public int id;
     public String email;
+    @ColumnInfo(name = "mot_de_passe")
     public String motDePasse;
     public String type;
     public String nom;        // nom du client ou nom de l'entreprise

@@ -15,12 +15,13 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
 
-// F9 - Services de l'entreprise lus dans SQLite (SimpleCursorAdapter),
+// F9 - Services de l'entreprise lus avec le DAO Room (Cursor + SimpleCursorAdapter),
 // PopupMenu (Modifier / Supprimer) et menu d'options (Ajouter)
 public class MesServicesActivity extends AppCompatActivity {
 
-    private DatabaseHelper db;
+    private AppDataBase db;
     private SimpleCursorAdapter adapter;
     private TextView tvAucun;
     private String emailEntreprise;
@@ -30,7 +31,8 @@ public class MesServicesActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mes_services);
 
-        db = new DatabaseHelper(this);
+        db = Room.databaseBuilder(this, AppDataBase.class, AppDataBase.NOM_FICHIER)
+                .allowMainThreadQueries().build();
         emailEntreprise = Session.utilisateurCourant.email;
         String entreprise = getIntent().getStringExtra("ENTREPRISE");
         TextView tvTitre = findViewById(R.id.tvTitreServices);
@@ -42,7 +44,7 @@ public class MesServicesActivity extends AppCompatActivity {
 
         // Colonnes "titre" et "details" du Cursor -> lignes 1 et 2 de simple_list_item_2
         adapter = new SimpleCursorAdapter(this, android.R.layout.simple_list_item_2,
-                db.servicesEntreprise(emailEntreprise),
+                db.serviceDAO().afficherServicesEntreprise(emailEntreprise),
                 new String[]{"titre", "details"},
                 new int[]{android.R.id.text1, android.R.id.text2}, 0);
         lvMesServices.setAdapter(adapter);
@@ -79,7 +81,7 @@ public class MesServicesActivity extends AppCompatActivity {
     }
 
     private void actualiserListe() {
-        adapter.changeCursor(db.servicesEntreprise(emailEntreprise));
+        adapter.changeCursor(db.serviceDAO().afficherServicesEntreprise(emailEntreprise));
         tvAucun.setVisibility(adapter.getCount() == 0 ? View.VISIBLE : View.GONE);
     }
 
@@ -88,7 +90,13 @@ public class MesServicesActivity extends AppCompatActivity {
                 .setTitle("Supprimer le service")
                 .setMessage("Voulez-vous vraiment supprimer ce service ?")
                 .setPositiveButton("Oui", (dialog, which) -> {
-                    boolean ok = db.supprimerService(id) > 0;
+                    // @Delete : on récupère l'objet puis Room le supprime par sa clé primaire
+                    Service s = db.serviceDAO().getService(id);
+                    boolean ok = false;
+                    if (s != null) {
+                        db.historiqueDAO().supprimerPourService(id);
+                        ok = db.serviceDAO().supprimerService(s) > 0;
+                    }
                     Toast.makeText(this, ok ? "Service supprimé" : "Échec de la suppression",
                             Toast.LENGTH_SHORT).show();
                     actualiserListe();

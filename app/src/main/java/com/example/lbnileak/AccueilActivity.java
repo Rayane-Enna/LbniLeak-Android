@@ -15,6 +15,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
 
 import java.util.ArrayList;
 
@@ -28,13 +29,15 @@ public class AccueilActivity extends AppCompatActivity {
     private EditText etRecherche;
     private LinearLayout llServices;
     private ScrollView scrollAccueil;
-    private DatabaseHelper db;
+    private AppDataBase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_accueil);
-        db = new DatabaseHelper(this);
+        db = Room.databaseBuilder(this, AppDataBase.class, AppDataBase.NOM_FICHIER)
+                .allowMainThreadQueries().build();
+        DonneesInitiales.remplir(db); // remplit la base au premier lancement
 
         scrollAccueil = findViewById(R.id.scrollAccueil);
         llServices = findViewById(R.id.llServices);
@@ -93,9 +96,13 @@ public class AccueilActivity extends AppCompatActivity {
 
     // Reconstruit la liste selon le texte recherché puis actualise l'affichage
     private void filtrer(String texte) {
-        // Lecture des services dans SQLite (filtrés par le texte recherché)
+        // Lecture des services avec le DAO Room (filtrés par le texte recherché)
         affiches.clear();
-        affiches.addAll(db.listerServices(texte));
+        if (texte.isEmpty()) {
+            affiches.addAll(db.serviceDAO().getServices());
+        } else {
+            affiches.addAll(db.serviceDAO().rechercherServices("%" + texte + "%"));
+        }
         // Reconstruit les cartes : chaque carte est fournie par l'adaptateur (getView)
         llServices.removeAllViews();
         for (int i = 0; i < affiches.size(); i++) {

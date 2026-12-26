@@ -6,7 +6,7 @@ Application Android (Java / XML) de mise en relation entre clients et entreprise
 (React / FastAPI). Elle reprend les fonctionnalités du site (accueil public, recherche, galerie, assistant, connexion / inscription,
 profil) et ajoute une messagerie directe client ↔ entreprise ainsi que l'historique des annonces consultées.
 
-Les données (comptes, annonces, historique, messages) sont enregistrées dans une base **SQLite** locale (`lbnileak.db`) et sont conservées après la fermeture de l'application.
+Les données (comptes, annonces, historique, messages) sont enregistrées dans une base **SQLite** locale (`lbnileak_room.db`) gérée avec la bibliothèque **Room** et sont conservées après la fermeture de l'application.
 
 Le détail du projet (architecture, notions du cours, choix techniques, répartition, limites) est dans `docs/Rapport_LbniLeak_Android_Grp1.pdf`.
 La fiche de conception de la partie 1 est dans `docs/`.
@@ -22,15 +22,15 @@ Test de la messagerie : en client, ouvrir une annonce > « Contacter l'entrepris
 `tgcc@lbni.ma` > menu Messages > répondre.
 
 ## Structure
-- `app/src/main/java/com/example/lbnileak/` : 12 activités, `DatabaseHelper` (base SQLite : tables, données initiales, CRUD), modèles `Utilisateur` et `Service`, `Session` (utilisateur connecté, listes fixes), `ServiceAdapter`.
+- `app/src/main/java/com/example/lbnileak/` : 12 activités, `AppDataBase` (base Room), les entités `Utilisateur`, `Service`, `Historique`, `Conversation`, `Message` et leurs DAO, `DonneesInitiales` (données de départ), `Session` (utilisateur connecté, listes fixes), `ServiceAdapter`.
 - `app/src/main/res/` : layouts, menus, drawables (images du site), valeurs (couleurs, thème, chaînes).
 
 ## Répartition
-- Rayane : Login, Inscription, Accueil, DetailService, Galerie, Chatbot, DatabaseHelper, thème, modèles, adaptateur.
-- Soufiane : Messages, Discussion, Profil, Historique, MesServices, FormulaireService (listes avec SimpleCursorAdapter).
+- Rayane : Login, Inscription, Accueil, DetailService, Galerie, Chatbot, AppDataBase, UtilisateurDAO, ServiceDAO, DonneesInitiales, thème, modèles, adaptateur.
+- Soufiane : Messages, Discussion, Profil, Historique, MesServices, FormulaireService, entités et DAO Historique, Conversation et Message (listes avec SimpleCursorAdapter).
 
 ## Vérifier la base
-Application lancée en débogage : *View > Tool Windows > App Inspection > Database Inspector*, puis `lbnileak.db`.
+Application lancée en débogage : *View > Tool Windows > App Inspection > Database Inspector*, puis `lbnileak_room.db`.
 
 ## Génération de l'APK
 Build > Generate Bundle(s) / APK(s) > Generate APK(s) → `app/build/outputs/apk/debug/app-debug.apk`.

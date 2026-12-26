@@ -1,17 +1,26 @@
 // Projet LbniLeak - Développement Mobile (EMSI) - Responsable : Rayane
 package com.example.lbnileak;
 
-// Annonce de service BTP publiée par une entreprise (une ligne de la table "service")
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+// Entity Room : table "service" (annonce de service BTP publiée par une entreprise)
+@Entity(tableName = "service")
 public class Service {
+    @PrimaryKey(autoGenerate = true)
     public long id;
     public String titre;
     public String entreprise;
+    @ColumnInfo(name = "email_entreprise")
     public String emailEntreprise;
     public String categorie;
     public String qualite;
     public String ville;
     public String adresse;
+    @ColumnInfo(name = "prix_min")
     public int prixMin;
+    @ColumnInfo(name = "prix_max")
     public int prixMax;
     public String description;
     public String telephone;

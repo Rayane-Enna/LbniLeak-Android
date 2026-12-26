@@ -10,17 +10,19 @@ import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
 
 // F1 - Inscription : les champs changent selon le type de compte (RadioButton)
 public class InscriptionActivity extends AppCompatActivity {
 
-    private DatabaseHelper db;
+    private AppDataBase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_inscription);
-        db = new DatabaseHelper(this);
+        db = Room.databaseBuilder(this, AppDataBase.class, AppDataBase.NOM_FICHIER)
+                .allowMainThreadQueries().build();
 
         RadioGroup rgType = findViewById(R.id.rgType);
         View layoutClient = findViewById(R.id.layoutClient);
@@ -69,7 +71,7 @@ public class InscriptionActivity extends AppCompatActivity {
                 Toast.makeText(this, "Mot de passe : 4 caractères minimum", Toast.LENGTH_SHORT).show();
                 return;
             }
-            if (db.emailExiste(email)) {
+            if (db.utilisateurDAO().compterEmail(email) > 0) {
                 Toast.makeText(this, "Cet email est déjà utilisé", Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -97,8 +99,8 @@ public class InscriptionActivity extends AppCompatActivity {
                 u.rc = rc;
                 u.annee = annee;
             }
-            // Enregistrement du compte dans SQLite
-            if (db.ajouterUtilisateur(u) == -1) {
+            // Enregistrement du compte avec le DAO Room
+            if (db.utilisateurDAO().ajouterUtilisateur(u) == -1) {
                 Toast.makeText(this, "Erreur lors de la création du compte", Toast.LENGTH_SHORT).show();
                 return;
             }

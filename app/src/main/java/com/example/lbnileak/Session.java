@@ -2,7 +2,7 @@
 package com.example.lbnileak;
 
 // Utilisateur connecté (session en mémoire) et listes fixes de l'application.
-// Les données (comptes, services, historique, messages) sont stockées dans SQLite : voir DatabaseHelper.
+// Les données (comptes, services, historique, messages) sont stockées dans SQLite avec Room : voir AppDataBase et les DAO.
 public class Session {
 
     public static final String CLIENT = "CLIENT";

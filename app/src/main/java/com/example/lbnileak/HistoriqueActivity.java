@@ -12,13 +12,14 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
 
 import java.util.ArrayList;
 
 // F8 - Historique des annonces consultées (table "historique") : choix multiple, suppression partielle ou totale
 public class HistoriqueActivity extends AppCompatActivity {
 
-    private DatabaseHelper db;
+    private AppDataBase db;
     private SimpleCursorAdapter adapter;
     private ListView lvHistorique;
     private TextView tvVide;
@@ -29,7 +30,8 @@ public class HistoriqueActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_historique);
 
-        db = new DatabaseHelper(this);
+        db = Room.databaseBuilder(this, AppDataBase.class, AppDataBase.NOM_FICHIER)
+                .allowMainThreadQueries().build();
         emailClient = Session.utilisateurCourant.email;
         lvHistorique = findViewById(R.id.lvHistorique);
         tvVide = findViewById(R.id.tvVide);
@@ -39,7 +41,7 @@ public class HistoriqueActivity extends AppCompatActivity {
 
         // SimpleCursorAdapter avec le layout à cases à cocher
         adapter = new SimpleCursorAdapter(this, android.R.layout.simple_list_item_multiple_choice,
-                db.historiqueClient(emailClient),
+                db.historiqueDAO().afficherHistorique(emailClient),
                 new String[]{"libelle"},
                 new int[]{android.R.id.text1}, 0);
         lvHistorique.setAdapter(adapter);
@@ -64,7 +66,11 @@ public class HistoriqueActivity extends AppCompatActivity {
                     .setMessage("Supprimer " + ids.size() + " annonce(s) de l'historique ?")
                     .setPositiveButton("Oui", (dialog, which) -> {
                         for (long id : ids) {
-                            db.supprimerHistorique(id);
+                            // @Delete : Room identifie la ligne par sa clé primaire
+                            Historique h = db.historiqueDAO().getHistorique(id);
+                            if (h != null) {
+                                db.historiqueDAO().supprimerHistorique(h);
+                            }
                         }
                         actualiserListe();
                     })
@@ -81,7 +87,7 @@ public class HistoriqueActivity extends AppCompatActivity {
                     .setTitle("Vider l'historique")
                     .setMessage("Supprimer tout l'historique ?")
                     .setPositiveButton("Oui", (dialog, which) -> {
-                        db.viderHistorique(emailClient);
+                        db.historiqueDAO().viderHistorique(emailClient);
                         actualiserListe();
                     })
                     .setNegativeButton("Non", null)
@@ -93,7 +99,7 @@ public class HistoriqueActivity extends AppCompatActivity {
 
     // Nouveau SELECT, remplacement du Cursor et décochage de toutes les lignes
     private void actualiserListe() {
-        adapter.changeCursor(db.historiqueClient(emailClient));
+        adapter.changeCursor(db.historiqueDAO().afficherHistorique(emailClient));
         lvHistorique.clearChoices();
         tvVide.setVisibility(adapter.getCount() == 0 ? View.VISIBLE : View.GONE);
     }

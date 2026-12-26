@@ -10,11 +10,12 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
 
 // F3 - Détail d'une annonce + accès à la discussion + ajout à l'historique
 public class DetailServiceActivity extends AppCompatActivity {
 
-    private DatabaseHelper db;
+    private AppDataBase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,8 +36,9 @@ public class DetailServiceActivity extends AppCompatActivity {
         String telephone = recu.getStringExtra("TELEPHONE");
         String email = recu.getStringExtra("EMAIL");
 
-        db = new DatabaseHelper(this);
-        Service service = db.trouverService(id);
+        db = Room.databaseBuilder(this, AppDataBase.class, AppDataBase.NOM_FICHIER)
+                .allowMainThreadQueries().build();
+        Service service = db.serviceDAO().getService(id);
 
         ImageView ivService = findViewById(R.id.ivService);
         TextView tvTitre = findViewById(R.id.tvTitre);
@@ -61,7 +63,9 @@ public class DetailServiceActivity extends AppCompatActivity {
         Utilisateur courant = Session.utilisateurCourant;
         if (courant != null && courant.type.equals(Session.CLIENT) && service != null) {
             // L'annonce consultée est ajoutée à l'historique du client
-            db.ajouterHistorique(courant.email, service.id);
+            if (db.historiqueDAO().compter(courant.email, service.id) == 0) {
+                db.historiqueDAO().ajouterHistorique(new Historique(courant.email, service.id));
+            }
         } else if (courant != null) {
             // Une entreprise ne contacte pas une autre entreprise
             btnContacter.setVisibility(View.GONE);
@@ -77,7 +81,16 @@ public class DetailServiceActivity extends AppCompatActivity {
             if (service == null) {
                 return;
             }
-            long idConversation = db.trouverOuCreerConversation(courant, service);
+            // Conversation existante ou nouvelle conversation
+            Conversation c = db.conversationDAO().trouverConversation(courant.email,
+                    service.emailEntreprise, service.titre);
+            long idConversation;
+            if (c != null) {
+                idConversation = c.id;
+            } else {
+                idConversation = db.conversationDAO().ajouterConversation(new Conversation(courant.email,
+                        courant.nom, service.emailEntreprise, service.entreprise, service.titre));
+            }
             Intent intent = new Intent(DetailServiceActivity.this, DiscussionActivity.class);
             intent.putExtra("INTERLOCUTEUR", entreprise);
             intent.putExtra("TITRE", titre);

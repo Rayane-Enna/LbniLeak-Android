@@ -10,11 +10,12 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
 
 // F4 - Discussion directe client / entreprise : messages enregistrés dans SQLite
 public class DiscussionActivity extends AppCompatActivity {
 
-    private DatabaseHelper db;
+    private AppDataBase db;
     private SimpleCursorAdapter adapter;
     private long idConversation;
     private String monEmail;
@@ -46,11 +47,12 @@ public class DiscussionActivity extends AppCompatActivity {
         tvInterlocuteur.setText(interlocuteur);
         tvAnnonce.setText("Annonce : " + titre);
         monEmail = Session.utilisateurCourant.email;
-        db = new DatabaseHelper(this);
+        db = Room.databaseBuilder(this, AppDataBase.class, AppDataBase.NOM_FICHIER)
+                .allowMainThreadQueries().build();
 
         // Ligne 1 : "Moi" ou le nom de l'interlocuteur ; ligne 2 : le texte du message
         adapter = new SimpleCursorAdapter(this, android.R.layout.simple_list_item_2,
-                db.messagesDe(idConversation, monEmail, interlocuteur),
+                db.messageDAO().afficherMessages(idConversation, monEmail, interlocuteur),
                 new String[]{"auteur", "texte"},
                 new int[]{android.R.id.text1, android.R.id.text2}, 0);
         lvMessages.setAdapter(adapter);
@@ -62,7 +64,7 @@ public class DiscussionActivity extends AppCompatActivity {
                 return;
             }
             // INSERT du message, puis nouveau SELECT pour actualiser la liste
-            if (db.ajouterMessage(idConversation, monEmail, texte) == -1) {
+            if (db.messageDAO().ajouterMessage(new Message(idConversation, monEmail, texte)) == -1) {
                 Toast.makeText(this, "Échec de l'envoi", Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -74,7 +76,7 @@ public class DiscussionActivity extends AppCompatActivity {
     }
 
     private void actualiserListe() {
-        adapter.changeCursor(db.messagesDe(idConversation, monEmail, interlocuteur));
+        adapter.changeCursor(db.messageDAO().afficherMessages(idConversation, monEmail, interlocuteur));
     }
 
     @Override
